@@ -1,0 +1,4 @@
+- insert:
+    - id: prune-counts
+      name: dsh-prune-counts
+      disabled: true

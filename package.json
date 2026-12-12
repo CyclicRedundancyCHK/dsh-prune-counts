@@ -1,0 +1,51 @@
+{
+  "name": "dsh-prune-counts",
+  "version": "1.0.0",
+  "description": "Show how much text DSH omits from tool results during compaction.",
+  "type": "module",
+  "license": "MIT",
+  "author": "CyclicRedundancyCHK",
+  "repository": "github:CyclicRedundancyCHK/dsh-prune-counts",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "compaction",
+    "unicode"
+  ],
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "cordis.patch.yml",
+    "README.zh-CN.md"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "0.2.2-rc.5 || 0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:dsh": "node test/harness.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": "0.2.2-rc.5 || 0.3.0-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": "0.2.2-rc.5"
+  }
+}
