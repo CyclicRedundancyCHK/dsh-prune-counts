@@ -76,10 +76,11 @@ async function dsh(...args) {
 async function run(enabled, pressure = true) {
   calls = 0
   observed = undefined
+  // Leave headroom for different shell/tool schemas in the Windows and Linux profiles.
   await writeFile(patch, '- id: session-title-llm\n  disabled: true\n' +
     '- id: session-persistence-jsonl\n  config:\n    root: ' + JSON.stringify(join(root, 'sessions')) +
     '\n    compression: none\n' +
-    (pressure ? '- id: compaction-basic\n  config:\n    thresholdRatio: 0.016\n    retainTokens: 0\n' : '') +
+    (pressure ? '- id: compaction-basic\n  config:\n    thresholdRatio: 0.012\n    retainTokens: 0\n' : '') +
     (enabled ? enable : ''))
   const output = await dsh('--profile', 'headless', '--patch', patch,
     '--permission-mode', 'read-only', '--json', 'Read fixture.txt.')
